@@ -305,9 +305,7 @@ function startDailySnapshotQueue(){
        const isCorrect=(data.matched_answers||[]).some(x=>normalizeGuess(x)===normalizeGuess(current.latest));
        if(isCorrect){
         const gained=Math.max(0,roundScore-previousScore);
-        const rewards=Array.isArray(data.new_rewards)?data.new_rewards:[];
-        const rewardText=rewards.map(r=>String(r.tier||"")+" +"+String(r.reward_seconds||0)+" s").join(", ");
-        setText("feedback",lang==="es"?"¡Correcto! +"+gained+" puntos"+(rewardText?" · "+rewardText:""):"Correct! +"+gained+" points"+(rewardText?" · "+rewardText:""));
+        setText("feedback",lang==="es"?"¡Correcto! +"+gained+" puntos":"Correct! +"+gained+" points");
         $("feedback").classList.remove("bad");
        }else{
         setText("feedback",t("incorrectFeedback"));
