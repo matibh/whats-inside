@@ -263,7 +263,7 @@ function schedulePracticeSnapshot(snapshot){
   const current=pendingPracticeSnapshot;
   pendingPracticeSnapshot=null;
   if(!current)return null;
-  if(Date.now()-current.roundStartedAt>=15000){
+  if(Date.now()-current.roundStartedAt>=PRACTICE_ROUND_MS){
    if(pendingPracticeSnapshot?.productId===current.productId)pendingPracticeSnapshot=null;
    return null;
   }
