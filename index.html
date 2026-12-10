@@ -778,4 +778,46 @@ body{
 @media(max-width:380px){
  .mode-tabs .mode-tab{font-size:9px!important;letter-spacing:.025em!important;padding-left:4px;padding-right:4px}
 }
+
+/* One consistent tab style on desktop and mobile, using the primary button font. */
+.mode-tabs{
+ width:min(100%,520px)!important;
+ gap:3px!important;
+ padding:5px!important;
+ justify-content:stretch!important;
+}
+.mode-tabs .mode-tab{
+ flex:1 1 0!important;
+ min-width:0;
+ min-height:42px;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ appearance:none;
+ -webkit-appearance:none;
+ padding:11px 7px!important;
+ border-radius:11px!important;
+ font-family:'DM Sans',sans-serif!important;
+ font-size:11px!important;
+ font-weight:800!important;
+ line-height:1.15!important;
+ letter-spacing:.055em!important;
+ text-transform:uppercase!important;
+ white-space:nowrap;
+}
+.mode-tabs .mode-tab:not(.active){
+ background:transparent;
+ color:#53665a;
+ box-shadow:none;
+}
+.mode-tabs .mode-tab.active{
+ background:#fff;
+ color:#1c3524;
+ box-shadow:0 2px 8px #1c352414;
+}
+:root[data-theme="dark"] .mode-tabs .mode-tab:not(.active){color:#b5c2b3}
+:root[data-theme="dark"] .mode-tabs .mode-tab.active{
+ background:#d9fa68;
+ color:#17271c;
+}
 </style>
