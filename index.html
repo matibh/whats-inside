@@ -844,4 +844,31 @@ body{
  .mode-tabs{gap:5px!important;padding:5px!important}
  .mode-tabs .mode-tab{font-size:8px!important;letter-spacing:0!important;padding:9px 2px!important}
 }
+
+/* Mobile navigation: let Daily Challenge wrap to two lines so every label can be larger. */
+@media(max-width:600px){
+ .mode-tabs{gap:7px!important;padding:6px!important}
+ .mode-tabs .mode-tab{
+  font-family:'DM Sans',sans-serif!important;
+  font-size:12px!important;
+  font-weight:800!important;
+  line-height:1.08!important;
+  letter-spacing:.015em!important;
+  text-align:center!important;
+  white-space:normal!important;
+  min-height:52px!important;
+  padding:8px 3px!important;
+ }
+ #dailyTab{
+  max-width:none;
+  text-wrap:balance;
+ }
+}
+@media(max-width:360px){
+ .mode-tabs .mode-tab{
+  font-size:11px!important;
+  letter-spacing:0!important;
+  padding:7px 2px!important;
+ }
+}
 </style>
