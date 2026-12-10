@@ -714,7 +714,7 @@ body{
   <div class="auth-switch"><button type="button" class="link-btn" id="authMode">Create account</button><button type="button" class="link-btn" id="authClose">CANCEL</button></div>
  </form>
 </div>
-<script type="module" src="./app.js?v=daily-navigation-lock-20261210b"></script>
+<script type="module" src="./app.js?v=practice-navigation-lock-20261210a"></script>
 </body>
 </html>
 <style>.chip.good{background:#e5f0d9;color:var(--green)}.chip.bad{background:#f5e4df;color:var(--red)}.chip-mark{display:inline-block;margin-left:5px;font-weight:900;line-height:1}
@@ -742,6 +742,15 @@ body{
 /* Clearly dim locked Practice and Rankings tabs during an active Daily. */
 .mode-tabs.daily-locked #practiceTab:disabled,
 .mode-tabs.daily-locked #rankingTab:disabled{
+ opacity:.34!important;
+ filter:saturate(.35);
+ cursor:not-allowed;
+ box-shadow:none!important;
+}
+
+/* Dim Daily and Rankings while a Practice session is active. */
+.mode-tabs.practice-locked #dailyTab:disabled,
+.mode-tabs.practice-locked #rankingTab:disabled{
  opacity:.34!important;
  filter:saturate(.35);
  cursor:not-allowed;
