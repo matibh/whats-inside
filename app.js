@@ -7,9 +7,12 @@ const $ = (id) => document.getElementById(id);
 const API = (name) => SUPABASE_URL + "/functions/v1/" + name;
 let session = null, mode = "daily", lang = "en", catalog = [], challenge = null, playerProgression = null;
 let selectedProduct = null, guesses = [], timer = null, remaining = 15, startedAt = 0, gameActive = false, lastResult = null, practiceSession = null;
+let dailyEarnedSeconds = 0, dailyDeadlineAt = 0;
+const DAILY_BASE_MS = 15000, PRACTICE_ROUND_MS = 30000;
+function roundDeadline(){return mode === "practice" ? startedAt + PRACTICE_ROUND_MS : dailyDeadlineAt || startedAt + DAILY_BASE_MS;}
 const text = {
- en:{kicker:"THE 15-SECOND FOOD GAME",headline:"Ingredora",subhead:"One real product. Fifteen seconds. How many ingredients can you name?",daily:"DAILY CHALLENGE",practice:"PRACTICE",rankTab:"RANKINGS",marketLabel:"MARKET",allMarkets:"All markets",previewDaily:"NEXT DAILY · PREVIEW",previewOnly:"Private preview of the next Daily. It is not playable yet.",previewButton:"AVAILABLE ON ITS DAY",testReplay:"↻ REPLAY DAILY (TEST)",testHint:"Private test button · does not affect official score or streak.",sign:"SIGN IN",signout:"SIGN OUT",guest:"GUEST",startDaily:"PLAY TODAY'S CHALLENGE",startPractice:"START PRACTICE",loading:"LOADING…",noDaily:"The next Daily challenge starts on",loginDaily:"Sign in to start your one official Daily attempt.",already:"You already played today's challenge.",time:"Time left",comma:"Type an ingredient, then a comma",prompt:"Name an ingredient",hint:"Separate each ingredient with a comma. English or Spanish both work.",found:"YOUR GUESSES",finish:"FINISH EARLY",skip:"SKIP PRODUCT",stop:"STOP PRACTICE",share:"SHARE RESULT ↗",back:"BACK",foundTitle:"YOU FOUND",missed:"YOU MISSED",signinTitle:"Welcome back",signinHint:"Sign in to play Daily and save your official score.",create:"Create account",submit:"SIGN IN",username:"USERNAME",email:"EMAIL",password:"PASSWORD",cancel:"CANCEL",rank:"VIEW LEADERBOARD",all:"All markets",arg:"Argentina",world:"World",allCats:"All categories",noProducts:"No products match these filters.",result:"ROUND COMPLETE",dailyResult:"DAILY RESULT SAVED",score:"POINTS",correct:"correct",missedCount:"missing",authOk:"Check your email to confirm your account.",wrong:"Could not complete the request.",imageMissing:"This product image is unavailable. It won't be included in the game.",rankToday:"Today's Daily",rankAll:"All-time",noRank:"No scores yet.",dailyDescription:"A new shared challenge every day. Your official attempt counts toward the leaderboard and your streak.",ruleTime:"15 SECONDS",rulePoints:"100 PTS +50 COMBO / INGREDIENT",ruleTry:"ONE OFFICIAL TRY",testReset:"↻ RESET DAILY (TEST)",testHint:"Private test controls · remove before public launch.",pointsLabel:"POINTS",noPause:"NO PAUSES. JUST INSTINCT.",practiceTitle:"10 products. One practice run.",practiceDescription:"A random mix from the full catalog. 15 seconds per product. Skip any product or stop whenever you want.",practiceLoading:"Loading the catalog…",practicePlaceholder:"sugar, azúcar, milk...",emptyGuesses:"Nothing yet. Go!",practiceProgress:"PRODUCT",rankingTitle:"LEADERBOARD",close:"CLOSE",scope:"SCOPE",rankTodayOption:"Today's Daily",rankAllOption:"All-time",rankingLoading:"Loading…",footerTagline:"MADE FOR THE CURIOUS.",practiceResultKicker:"PRACTICE SESSION",practiceResultTitle:"PRACTICE COMPLETE",scoreByProduct:"SCORE BY PRODUCT",skippedProducts:"SKIPPED PRODUCTS",authEmail:"EMAIL",signupTitle:"Create your account",signupSubmit:"CREATE ACCOUNT",signinSwitch:"I already have an account",signupHint:"Your account saves Daily scores and streaks.",authEmailPlaceholder:"Email",authPasswordPlaceholder:"Password",signupError:"Username field is unavailable. Please refresh and try again."},
- es:{kicker:"EL JUEGO DE COMIDA DE 15 SEGUNDOS",headline:"Ingredora",subhead:"Un producto real. Quince segundos. ¿Cuántos ingredientes podés nombrar?",daily:"DESAFÍO DIARIO",practice:"PRÁCTICA",rankTab:"RANKINGS",marketLabel:"MERCADO",allMarkets:"Todos los mercados",previewDaily:"PRÓXIMO DAILY · VISTA PREVIA",previewOnly:"Vista privada del próximo Daily. Todavía no se puede jugar.",previewButton:"DISPONIBLE EN SU FECHA",testReplay:"↻ REPETIR DAILY (PRUEBA)",testHint:"Botón privado de prueba · no afecta puntos ni racha oficiales.",sign:"INGRESAR",signout:"SALIR",guest:"INVITADO",startDaily:"JUGAR EL DESAFÍO DE HOY",startPractice:"EMPEZAR A PRACTICAR",loading:"CARGANDO…",noDaily:"El próximo Daily comienza el",loginDaily:"Ingresá para comenzar tu único intento oficial del Daily.",already:"Ya jugaste el desafío de hoy.",time:"Tiempo restante",comma:"Escribí un ingrediente y después una coma",prompt:"Nombrá un ingrediente",hint:"Separá cada ingrediente con una coma. Podés usar español o inglés.",found:"TUS RESPUESTAS",finish:"TERMINAR",skip:"SALTAR PRODUCTO",stop:"DETENER PRÁCTICA",share:"COMPARTIR RESULTADO ↗",back:"VOLVER",foundTitle:"ENCONTRASTE",missed:"TE FALTARON",signinTitle:"¡Hola de nuevo!",signinHint:"Ingresá para jugar Daily y guardar tu puntaje oficial.",create:"Crear cuenta",submit:"INGRESAR",username:"USUARIO",email:"EMAIL",password:"CONTRASEÑA",cancel:"CANCELAR",rank:"VER CLASIFICACIÓN",all:"Todos los mercados",arg:"Argentina",world:"Mundo",allCats:"Todas las categorías",noProducts:"No hay productos con esos filtros.",result:"PARTIDA TERMINADA",dailyResult:"RESULTADO DAILY GUARDADO",score:"PUNTOS",correct:"correctos",missedCount:"faltantes",authOk:"Revisá tu email para confirmar la cuenta.",wrong:"No se pudo completar la operación.",imageMissing:"La imagen de este producto no está disponible. No se incluirá en la partida.",rankToday:"Daily de hoy",rankAll:"Histórico",noRank:"Todavía no hay puntajes.",dailyDescription:"Un desafío compartido nuevo cada día. Tu intento oficial cuenta para la clasificación y tu racha.",ruleTime:"15 SEGUNDOS",rulePoints:"100 PUNTOS +50 POR COMBO",ruleTry:"UN ÚNICO INTENTO OFICIAL",testReset:"↻ REINICIAR DAILY (PRUEBA)",testHint:"Controles privados de prueba · se eliminarán antes del lanzamiento.",pointsLabel:"PUNTOS",noPause:"SIN PAUSAS. SOLO INSTINTO.",practiceTitle:"10 productos. Una sesión de práctica.",practiceDescription:"Una selección aleatoria de todo el catálogo. 15 segundos por producto. Podés saltar productos o detenerte cuando quieras.",practiceLoading:"Cargando el catálogo…",practicePlaceholder:"azúcar, leche, aceite...",emptyGuesses:"Todavía nada. ¡Vamos!",practiceProgress:"PRODUCTO",rankingTitle:"CLASIFICACIÓN",close:"CERRAR",scope:"PERÍODO",rankTodayOption:"Daily de hoy",rankAllOption:"Histórico",rankingLoading:"Cargando…",footerTagline:"HECHO PARA LOS CURIOSOS.",practiceResultKicker:"SESIÓN DE PRÁCTICA",practiceResultTitle:"PRÁCTICA TERMINADA",scoreByProduct:"PUNTAJE POR PRODUCTO",skippedProducts:"PRODUCTOS OMITIDOS",authEmail:"EMAIL",signupTitle:"Crear tu cuenta",signupSubmit:"CREAR CUENTA",signinSwitch:"Ya tengo una cuenta",signupHint:"Tu cuenta guarda tus puntajes del Daily, rachas y logros.",authEmailPlaceholder:"Email",authPasswordPlaceholder:"Contraseña",signupError:"No se encontró el campo de usuario. Actualizá la página e intentá de nuevo."}
+ en:{kicker:"THE INGREDIENT DISCOVERY GAME",headline:"Ingredora",subhead:"One real product. A race against the clock. How many ingredients can you name?",daily:"DAILY CHALLENGE",practice:"PRACTICE",rankTab:"RANKINGS",marketLabel:"MARKET",allMarkets:"All markets",previewDaily:"NEXT DAILY · PREVIEW",previewOnly:"Private preview of the next Daily. It is not playable yet.",previewButton:"AVAILABLE ON ITS DAY",testReplay:"↻ REPLAY DAILY (TEST)",testHint:"Private test button · does not affect official score or streak.",sign:"SIGN IN",signout:"SIGN OUT",guest:"GUEST",startDaily:"PLAY TODAY'S CHALLENGE",startPractice:"START PRACTICE",loading:"LOADING…",noDaily:"The next Daily challenge starts on",loginDaily:"Sign in to start your one official Daily attempt.",already:"You already played today's challenge.",time:"Time left",comma:"Type an ingredient, then a comma",prompt:"Name an ingredient",hint:"Separate each ingredient with a comma. English or Spanish both work.",found:"YOUR GUESSES",finish:"FINISH EARLY",skip:"SKIP PRODUCT",stop:"STOP PRACTICE",share:"SHARE RESULT ↗",back:"BACK",foundTitle:"YOU FOUND",missed:"YOU MISSED",signinTitle:"Welcome back",signinHint:"Sign in to play Daily and save your official score.",create:"Create account",submit:"SIGN IN",username:"USERNAME",email:"EMAIL",password:"PASSWORD",cancel:"CANCEL",rank:"VIEW LEADERBOARD",all:"All markets",arg:"Argentina",world:"World",allCats:"All categories",noProducts:"No products match these filters.",result:"ROUND COMPLETE",dailyResult:"DAILY RESULT SAVED",score:"POINTS",correct:"correct",missedCount:"missing",authOk:"Check your email to confirm your account.",wrong:"Could not complete the request.",imageMissing:"This product image is unavailable. It won't be included in the game.",rankToday:"Today's Daily",rankAll:"All-time",noRank:"No scores yet.",dailyDescription:"A new shared challenge every day. Your official attempt counts toward the leaderboard and your streak.",ruleTime:"15 SECONDS",rulePoints:"100 PTS +50 COMBO / INGREDIENT",ruleTry:"ONE OFFICIAL TRY",testReset:"↻ RESET DAILY (TEST)",testHint:"Private test controls · remove before public launch.",pointsLabel:"POINTS",noPause:"NO PAUSES. JUST INSTINCT.",practiceTitle:"10 products. One practice run.",practiceDescription:"A random mix from the full catalog. 30 seconds per product. Skip any product or stop whenever you want.",practiceLoading:"Loading the catalog…",practicePlaceholder:"sugar, azúcar, milk...",emptyGuesses:"Nothing yet. Go!",practiceProgress:"PRODUCT",rankingTitle:"LEADERBOARD",close:"CLOSE",scope:"SCOPE",rankTodayOption:"Today's Daily",rankAllOption:"All-time",rankingLoading:"Loading…",footerTagline:"MADE FOR THE CURIOUS.",practiceResultKicker:"PRACTICE SESSION",practiceResultTitle:"PRACTICE COMPLETE",scoreByProduct:"SCORE BY PRODUCT",skippedProducts:"SKIPPED PRODUCTS",authEmail:"EMAIL",signupTitle:"Create your account",signupSubmit:"CREATE ACCOUNT",signinSwitch:"I already have an account",signupHint:"Your account saves Daily scores and streaks.",authEmailPlaceholder:"Email",authPasswordPlaceholder:"Password",signupError:"Username field is unavailable. Please refresh and try again."},
+ es:{kicker:"EL JUEGO DE DESCUBRIR INGREDIENTES",headline:"Ingredora",subhead:"Un producto real. Una carrera contra el reloj. ¿Cuántos ingredientes podés nombrar?",daily:"DESAFÍO DIARIO",practice:"PRÁCTICA",rankTab:"RANKINGS",marketLabel:"MERCADO",allMarkets:"Todos los mercados",previewDaily:"PRÓXIMO DAILY · VISTA PREVIA",previewOnly:"Vista privada del próximo Daily. Todavía no se puede jugar.",previewButton:"DISPONIBLE EN SU FECHA",testReplay:"↻ REPETIR DAILY (PRUEBA)",testHint:"Botón privado de prueba · no afecta puntos ni racha oficiales.",sign:"INGRESAR",signout:"SALIR",guest:"INVITADO",startDaily:"JUGAR EL DESAFÍO DE HOY",startPractice:"EMPEZAR A PRACTICAR",loading:"CARGANDO…",noDaily:"El próximo Daily comienza el",loginDaily:"Ingresá para comenzar tu único intento oficial del Daily.",already:"Ya jugaste el desafío de hoy.",time:"Tiempo restante",comma:"Escribí un ingrediente y después una coma",prompt:"Nombrá un ingrediente",hint:"Separá cada ingrediente con una coma. Podés usar español o inglés.",found:"TUS RESPUESTAS",finish:"TERMINAR",skip:"SALTAR PRODUCTO",stop:"DETENER PRÁCTICA",share:"COMPARTIR RESULTADO ↗",back:"VOLVER",foundTitle:"ENCONTRASTE",missed:"TE FALTARON",signinTitle:"¡Hola de nuevo!",signinHint:"Ingresá para jugar Daily y guardar tu puntaje oficial.",create:"Crear cuenta",submit:"INGRESAR",username:"USUARIO",email:"EMAIL",password:"CONTRASEÑA",cancel:"CANCELAR",rank:"VER CLASIFICACIÓN",all:"Todos los mercados",arg:"Argentina",world:"Mundo",allCats:"Todas las categorías",noProducts:"No hay productos con esos filtros.",result:"PARTIDA TERMINADA",dailyResult:"RESULTADO DAILY GUARDADO",score:"PUNTOS",correct:"correctos",missedCount:"faltantes",authOk:"Revisá tu email para confirmar la cuenta.",wrong:"No se pudo completar la operación.",imageMissing:"La imagen de este producto no está disponible. No se incluirá en la partida.",rankToday:"Daily de hoy",rankAll:"Histórico",noRank:"Todavía no hay puntajes.",dailyDescription:"Un desafío compartido nuevo cada día. Tu intento oficial cuenta para la clasificación y tu racha.",ruleTime:"15 SEGUNDOS",rulePoints:"100 PUNTOS +50 POR COMBO",ruleTry:"UN ÚNICO INTENTO OFICIAL",testReset:"↻ REINICIAR DAILY (PRUEBA)",testHint:"Controles privados de prueba · se eliminarán antes del lanzamiento.",pointsLabel:"PUNTOS",noPause:"SIN PAUSAS. SOLO INSTINTO.",practiceTitle:"10 productos. Una sesión de práctica.",practiceDescription:"Una selección aleatoria de todo el catálogo. 30 segundos por producto. Podés saltar productos o detenerte cuando quieras.",practiceLoading:"Cargando el catálogo…",practicePlaceholder:"azúcar, leche, aceite...",emptyGuesses:"Todavía nada. ¡Vamos!",practiceProgress:"PRODUCTO",rankingTitle:"CLASIFICACIÓN",close:"CERRAR",scope:"PERÍODO",rankTodayOption:"Daily de hoy",rankAllOption:"Histórico",rankingLoading:"Cargando…",footerTagline:"HECHO PARA LOS CURIOSOS.",practiceResultKicker:"SESIÓN DE PRÁCTICA",practiceResultTitle:"PRÁCTICA TERMINADA",scoreByProduct:"PUNTAJE POR PRODUCTO",skippedProducts:"PRODUCTOS OMITIDOS",authEmail:"EMAIL",signupTitle:"Crear tu cuenta",signupSubmit:"CREAR CUENTA",signinSwitch:"Ya tengo una cuenta",signupHint:"Tu cuenta guarda tus puntajes del Daily, rachas y logros.",authEmailPlaceholder:"Email",authPasswordPlaceholder:"Contraseña",signupError:"No se encontró el campo de usuario. Actualizá la página e intentá de nuevo."}
 };
 const t=(k)=>text[lang][k]||text.en[k]||k;
 Object.assign(text.en, {mysteryProduct:"MYSTERY PRODUCT", resultKicker:"TIME'S UP", resultTitle:"NICE TRY.", usernameRule:"Username must be 3–20 letters, numbers or underscores.", answersUnavailable:"Could not prepare all product answers", dailyKeyUnavailable:"Daily answer key unavailable", answerKeyUnavailable:"Answer key unavailable", practicePreparing:"Practice is still preparing.", ingredientDuplicate:"You already found that ingredient.", correctFeedback:"Correct! +100 points", incorrectFeedback:"Not an ingredient. Try another one.", productSkipped:"Product skipped", productsWord:"products", soon:"soon."});
@@ -86,7 +89,7 @@ function refreshResultLanguage(){
 }
 function updateLanguage(){
  document.documentElement.lang=lang;
- document.title=lang==="es"?"Ingredora — El juego de ingredientes de 15 segundos":"Ingredora — The 15-second ingredient game";
+ document.title=lang==="es"?"Ingredora — El juego de ingredientes":"Ingredora — The ingredient discovery game";
  const map={productPlaceholder:"mysteryProduct",youFound:"foundTitle",youMissed:"missed",resultKicker:"resultKicker",resultTitle:"resultTitle",kicker:"kicker",subhead:"subhead",dailyTab:"daily",practiceTab:"practice",rankingTab:"rankTab",dailyDescription:"dailyDescription",timeLabel:"time",commaHint:"comma",prompt:"prompt",inputHint:"hint",foundTitle:"found",finishBtn:"finish",practiceSkip:"skip",practiceStop:"stop",shareBtn:"share",backBtn:"back",authTitle:"signinTitle",authHint:"signinHint",authSubmit:"submit",authMode:"create",authClose:"cancel",usernameLabelText:"username",dailyRuleTime:"ruleTime",dailyRulePoints:"rulePoints",dailyRuleTry:"ruleTry",scoreLabel:"pointsLabel",noPause:"noPause",practiceTitle:"practiceTitle",practiceDescription:"practiceDescription",practiceStart:"startPractice",practiceProgressLabel:"practiceProgress",rankingTitle:"rankingTitle",closeRanking:"close",rankingScopeLabel:"scope",footerTagline:"footerTagline",authEmailLabelText:"authEmail",authPasswordLabelText:"password",legalConsentLabel:"legalConsent",privacyConsentLink:"privacyLink",termsConsentLink:"termsLink",footerPrivacy:"footerPrivacy",footerTerms:"footerTerms",footerContact:"footerContact"};
  for(const [id,key] of Object.entries(map))setText(id,t(key));
  const headline=$("headline");if(headline)headline.setAttribute("aria-label",t("headline"));
@@ -211,7 +214,7 @@ function renderProducts(){}
 function verifyProductImage(url){return new Promise(resolve=>{if(!url){resolve(false);return}const probe=new Image();let settled=false;const finish=ok=>{if(settled)return;settled=true;clearTimeout(timeout);probe.onload=null;probe.onerror=null;resolve(ok)};const timeout=setTimeout(()=>finish(false),8000);probe.onload=()=>finish(probe.naturalWidth>0&&probe.naturalHeight>0);probe.onerror=()=>finish(false);probe.src=url})}
 function refreshSelectedProductLanguage(){if(!selectedProduct)return;setText("productName",selectedProduct.name_i18n?.[lang]||selectedProduct.name);setText("productDesc",selectedProduct.description_i18n?.[lang]||"");setText("productLabel",selectedProduct.brand||t("mysteryProduct"))}
 function setProduct(p,{allowFallback=false}={}){selectedProduct=p;refreshSelectedProductLanguage();const img=$("productImage");img.onerror=null;img.removeAttribute("src");const urls=[p.image_url,...(allowFallback?[p.fallback_image_url]:[])].filter((url,index,all)=>typeof url==="string"&&url.trim()&&all.indexOf(url)===index);const cached=allowFallback?practiceImageCache[p.id]:null;if(cached?.src){urls.unshift(cached.src)}let attempt=0;const showPlaceholder=()=>{img.onerror=null;img.style.display="none";$("productPlaceholder").style.display=""};const tryNext=()=>{if(attempt>=urls.length){showPlaceholder();return}const url=urls[attempt++];img.onerror=()=>{if(img.currentSrc&&img.currentSrc!==url)return;tryNext()};img.loading="eager";img.decoding="async";img.style.display="";$("productPlaceholder").style.display="none";img.src=url};if(urls.length)tryNext();else showPlaceholder()}
-function startGame(startAt=Date.now()){show("practiceProgress",!!practiceSession);show("practiceSkip",!!practiceSession);show("practiceStop",!!practiceSession);show("finishBtn",!practiceSession);guesses=[];pendingValidations=[];validatedIngredientIndexes=new Set();comboStreak=0;roundScore=0;roundCorrectCount=0;localValidationQueue=Promise.resolve();$("ingredientInput").disabled=false;$("practiceSkip").disabled=false;validationSequence++;validationQueue=Promise.resolve();startedAt=startAt;remaining=Math.min(15,Math.max(0,15-Math.floor((Date.now()-startedAt)/1000)));gameActive=true;$("ingredientInput").value="";$("chips").innerHTML="";$("found").innerHTML="";setText("foundCount","0");setText("score",String(practiceSession?.score||0).padStart(3,"0"));setText("feedback","");setText("timer","15");$("timerRing").style.setProperty("--progress","100%");show("intro",false);show("dailyPanel",false);show("practicePanel",false);show("rankingPanel",false);show("result",false);show("game",true);$("ingredientInput").focus();if(timer)clearInterval(timer);timer=setInterval(()=>{const elapsed=Date.now()-startedAt;remaining=Math.max(0,15-Math.floor(elapsed/1000));setText("timer",String(remaining));$("timerRing").style.setProperty("--progress",(remaining/15*100)+"%");if(remaining===0)finishGame()},100)}
+function startGame(startAt=Date.now()){show("practiceProgress",!!practiceSession);show("practiceSkip",!!practiceSession);show("practiceStop",!!practiceSession);show("finishBtn",!practiceSession);guesses=[];pendingValidations=[];validatedIngredientIndexes=new Set();comboStreak=0;roundScore=0;roundCorrectCount=0;localValidationQueue=Promise.resolve();$("ingredientInput").disabled=false;$("practiceSkip").disabled=false;validationSequence++;validationQueue=Promise.resolve();startedAt=startAt;if(mode==="daily"&&!dailyDeadlineAt)dailyDeadlineAt=startedAt+DAILY_BASE_MS;const duration=Math.max(1,roundDeadline()-startedAt);remaining=Math.max(0,Math.ceil((roundDeadline()-Date.now())/1000));gameActive=true;$("ingredientInput").value="";$("chips").innerHTML="";$("found").innerHTML="";setText("foundCount","0");setText("score",String(practiceSession?.score||0).padStart(3,"0"));setText("feedback","");setText("timer",String(remaining));$("timerRing").style.setProperty("--progress",(remaining*1000/duration*100)+"%");show("intro",false);show("dailyPanel",false);show("practicePanel",false);show("rankingPanel",false);show("result",false);show("game",true);$("ingredientInput").focus();if(timer)clearInterval(timer);timer=setInterval(()=>{const deadline=roundDeadline();const total=Math.max(1,deadline-startedAt);const left=Math.max(0,deadline-Date.now());remaining=Math.ceil(left/1000);setText("timer",String(remaining));$("timerRing").style.setProperty("--progress",(left/total*100)+"%");if(left<=0){if(mode==="daily"&&(dailySnapshotTask||pendingDailySnapshot))return;finishGame()}},100)}
 const PRACTICE_CACHE_KEY="ingredora.practice.prepared.v2";
 const PRACTICE_CACHE_TTL=20*60*1000;
 function restorePracticeCache(){
@@ -260,7 +263,7 @@ function schedulePracticeSnapshot(snapshot){
   const current=pendingPracticeSnapshot;
   pendingPracticeSnapshot=null;
   if(!current)return null;
-  if(Date.now()-current.roundStartedAt>=15000){
+  if(Date.now()-current.roundStartedAt>=PRACTICE_ROUND_MS){
    if(pendingPracticeSnapshot?.productId===current.productId)pendingPracticeSnapshot=null;
    return null;
   }
@@ -289,9 +292,14 @@ function startDailySnapshotQueue(){
     const started=await current.sessionPromise;
     current.roundStartedAt=dailyServerAlignedStartAt||current.roundStartedAt;
     for(let attempt=0;attempt<4;attempt++){
-     if(Date.now()-current.roundStartedAt>=15000)break;
+     if(Date.now()>=roundDeadline())break;
      try{
-      const data=await call("validate-ingredient",{method:"POST",body:{mode:"daily",session_id:started.session_id,answers:current.answers}});
+      const validationRequestAt=Date.now();
+       const data=await call("validate-ingredient",{method:"POST",body:{mode:"daily",session_id:started.session_id,answers:current.answers}});
+      if(gameActive&&Number.isFinite(Number(data.remaining_ms))){
+       dailyEarnedSeconds=Number(data.earned_seconds)||0;
+       dailyDeadlineAt=Date.now()+Math.max(0,Number(data.remaining_ms)-Math.round((Date.now()-validationRequestAt)/2));
+      }
       if(current.sequence===validationSequence&&gameActive){
        applyGuessFeedback(data.matched_answers||[],data.rejected_answers||[]);
        const previousScore=roundScore;
@@ -302,7 +310,10 @@ function startDailySnapshotQueue(){
        const isCorrect=(data.matched_answers||[]).some(x=>normalizeGuess(x)===normalizeGuess(current.latest));
        if(isCorrect){
         const gained=Math.max(0,roundScore-previousScore);
-        setText("feedback",lang==="es"?"¡Correcto! +"+gained+" puntos":"Correct! +"+gained+" points");
+        const seconds=Number(data.time_bonus_seconds)||0;
+        const tiers=(data.new_rewards||[]).map(x=>x.tier).filter(Boolean).join(" + ");
+        const extra=seconds?" · +"+seconds+" s"+(tiers?" ("+tiers+")":""):"";
+        setText("feedback",lang==="es"?"¡Correcto! +"+gained+" puntos"+extra:"Correct! +"+gained+" points"+extra);
         $("feedback").classList.remove("bad");
        }else{
         setText("feedback",t("incorrectFeedback"));
@@ -313,7 +324,7 @@ function startDailySnapshotQueue(){
      }catch(error){
       const message=String(error?.message||error);
       const retryable=/rate limit|too frequent|Failed to fetch|NetworkError|Request failed \\((?:408|429|502|503|504)\\)/i.test(message);
-      if(!retryable||attempt===3||Date.now()-current.roundStartedAt>=15000){
+      if(!retryable||attempt===3||Date.now()>=roundDeadline()){
        console.warn("Daily answer check was not accepted:",error);
        if(current.sequence===validationSequence&&gameActive){
         setText("feedback",lang==="es"?"No se pudo validar la respuesta.":"Could not validate this answer.");
@@ -392,14 +403,14 @@ function addGuess(raw){
    else{setText("feedback",t("incorrectFeedback"));$("feedback").classList.add("bad")}
   })().catch(error=>{if(sequence===validationSequence){setText("feedback",error.message||t("wrong"));$("feedback").classList.add("bad")}});
   localValidationQueue=localCheck;
-  if(mode==="practice"&&gameActive&&Date.now()-startedAt<15000){
+  if(mode==="practice"&&gameActive&&Date.now()-startedAt<PRACTICE_ROUND_MS){
    schedulePracticeSnapshot({sessionRef:practiceSession,productId:selectedProduct?.id,answers,roundStartedAt:startedAt});
   }
   return;
  }
  const request=(async()=>{
   try{
-   const data=await call("validate-ingredient",{method:"POST",body:{mode,session_id:mode==="daily"?window.dailySessionId:practiceSession?.id,product_id:mode==="practice"?selectedProduct?.id:undefined,answers}});
+   const validationRequestAt=Date.now();const data=await call("validate-ingredient",{method:"POST",body:{mode,session_id:mode==="daily"?window.dailySessionId:practiceSession?.id,product_id:mode==="practice"?selectedProduct?.id:undefined,answers}});
    if(!gameActive||sequence!==validationSequence)return;
    applyGuessFeedback(data.matched_answers||[],data.rejected_answers||[]);
    const isCorrect=(data.matched_answers||[]).some(x=>normalizeGuess(x)===normalizeGuess(latest));
@@ -459,7 +470,7 @@ async function finishGame(options={}){
   return;
  }
  try{
-  const data=await call("submit-practice",{method:"POST",body:{product_id:selectedProduct.id,answers:guesses,elapsed_ms:Math.min(15000,Date.now()-startedAt)}});
+  const data=await call("submit-practice",{method:"POST",body:{product_id:selectedProduct.id,answers:guesses,elapsed_ms:Math.min(PRACTICE_ROUND_MS,Date.now()-startedAt)}});
   lastResult=data;lastResult.xpEarned=Number(data.progression?.xp_awarded)||0;
   if(data.progression)playerProgression={...playerProgression,...data.progression};refreshPlayerProgression();
   const found=data.found||[],missed=data.missed||[],correctCount=data.correct_count??data.attempt?.correct_count??found.length,totalCount=data.total_ingredients??data.attempt?.total_ingredients??found.length+missed.length,finalPoints=data.score??data.attempt?.score??0;
@@ -479,7 +490,7 @@ async function startDaily(){
  if(gameActive||dailyStartPromise)return;
  setDailyNavigationLock(true);
  void warmDailyValidation();
- mode="daily";dailyLocalStartedAt=Date.now();window.dailySessionId=null;currentAnswerKey=null;pendingDailySnapshot=null;
+ mode="daily";dailyEarnedSeconds=0;dailyDeadlineAt=0;dailyLocalStartedAt=Date.now();window.dailySessionId=null;currentAnswerKey=null;pendingDailySnapshot=null;
  setProduct({id:challenge.product_id,name:challenge.product_name,name_i18n:{es:challenge.product_name,en:challenge.product_name},description_i18n:{es:challenge.description_es||"",en:challenge.description_en||""},image_url:dailyImageObject?.src||challenge.image_url,fallback_image_url:challenge.fallback_image_url,brand:challenge.market},{allowFallback:true});
  const localStart=dailyLocalStartedAt;
  dailyServerAlignedStartAt=0;
@@ -488,10 +499,11 @@ async function startDaily(){
   window.dailySessionId=data.session_id;
   challenge=data.challenge||challenge;
   const roundTrip=Math.max(0,Date.now()-requestStartedAt);
-  const estimatedElapsed=Math.min(15000,Math.max(0,Number(data.elapsed_ms)||0)+Math.round(roundTrip/2));
+  const estimatedElapsed=Math.min(DAILY_BASE_MS,Math.max(0,Number(data.elapsed_ms)||0)+Math.round(roundTrip/2));
   startedAt=Date.now()-estimatedElapsed;
   dailyLocalStartedAt=startedAt;
   dailyServerAlignedStartAt=startedAt;
+  dailyDeadlineAt=startedAt+DAILY_BASE_MS;
   return data;
  }).catch(error=>{
   console.error("Daily session could not be created.",error);
@@ -553,11 +565,11 @@ async function completePracticeRound({skipped=false,stop=false,immediate=false}=
  const name=product.name_i18n?.[lang]||product.name;
  const answers=[...guesses];
  const rawElapsed=Math.max(0,Date.now()-startedAt);
- const lateSkip=skipped&&rawElapsed>15000;
+ const lateSkip=skipped&&rawElapsed>PRACTICE_ROUND_MS;
  const score=lateSkip?0:Number(roundScore)||0;
  const correct=lateSkip?0:Number(roundCorrectCount)||0;
  const total=Number(currentAnswerKey?.total_ingredients)||0;
- const elapsed=Math.min(15000,rawElapsed);
+ const elapsed=Math.min(PRACTICE_ROUND_MS,rawElapsed);
  s.score+=score;s.correct+=correct;s.total+=total;s.completed++;
  if(skipped){s.skipped++;s.skippedProducts.push(name)}
  const roundRecord={productId:product.id,name,score,correct,total,skipped,error:null,serverReconciled:false};
