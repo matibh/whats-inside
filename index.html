@@ -640,7 +640,7 @@ body{
 
 
 /* Keep the original inline feedback style, slightly larger. Hide it completely when empty. */
-#game #feedback{display:block;height:auto!important;min-height:0!important;padding:0;margin:2px 2px 0!important;background:transparent;border-radius:0;color:var(--green);font-size:15px;font-weight:800;line-height:1.25;letter-spacing:0;text-align:left}
+#game #feedback{display:block;height:auto!important;min-height:0!important;padding:0;margin:2px 2px 0!important;background:transparent;border-radius:0;color:var(--green);font-size:15px;font-weight:800;line-height:1.25;letter-spacing:0;text-align:center}
 #game #feedback:empty{display:none}
 #game #feedback.bad{background:transparent;color:var(--red)}
 
@@ -726,7 +726,7 @@ body{
 /* Final layout override: compact hint/guesses/action stack */
 #game .hint{margin:4px 0 0!important}
 #game .feedback{height:auto!important;min-height:0!important;line-height:1.2;margin:2px 0 0!important}
-#game .found-title{margin:5px 0 3px!important}
+#game .found-title{justify-content:center!important;margin:5px 0 3px!important}
 #game .found{min-height:22px!important}
 #game .actions{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;margin:5px 0 0!important}
 #game .actions #finishBtn{align-self:center}
