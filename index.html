@@ -639,9 +639,10 @@ body{
 .auth-form .legal-consent-main label{display:block;font:500 12px/1.45 'DM Sans',sans-serif;text-transform:none;color:var(--ink)}
 
 
-/* Larger, cleaner ingredient-correct feedback */
-#game #feedback{display:flex;align-items:center;justify-content:center;min-height:48px;height:auto;padding:10px 14px;margin:10px 0 4px!important;border-radius:12px;background:#e5f0d9;color:var(--green);font-size:clamp(17px,3.8vw,22px);font-weight:900;line-height:1.25;letter-spacing:-.35px;text-align:center}
-#game #feedback.bad{background:#f5e4df;color:var(--red)}
+/* Keep the original inline feedback style, slightly larger. Hide it completely when empty. */
+#game #feedback{display:block;height:auto!important;min-height:0!important;padding:0;margin:2px 2px 0!important;background:transparent;border-radius:0;color:var(--green);font-size:15px;font-weight:800;line-height:1.25;letter-spacing:0;text-align:left}
+#game #feedback:empty{display:none}
+#game #feedback.bad{background:transparent;color:var(--red)}
 
 </style>
 </head>
