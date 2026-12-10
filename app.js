@@ -294,8 +294,13 @@ function startDailySnapshotQueue(){
     for(let attempt=0;attempt<4;attempt++){
      if(Date.now()>=roundDeadline())break;
      try{
-      const data=await call("validate-ingredient",{method:"POST",body:{mode:"daily",session_id:started.session_id,answers:current.answers}});
+      const validationRequestAt=Date.now();
+       const data=await call("validate-ingredient",{method:"POST",body:{mode:"daily",session_id:started.session_id,answers:current.answers}});
       if(current.sequence===validationSequence&&gameActive){
+       if(Number.isFinite(Number(data.remaining_ms))){
+        dailyEarnedSeconds=Number(data.earned_seconds)||0;
+        dailyDeadlineAt=Date.now()+Math.max(0,Number(data.remaining_ms)-Math.round((Date.now()-validationRequestAt)/2));
+       }
        applyGuessFeedback(data.matched_answers||[],data.rejected_answers||[]);
        const previousScore=roundScore;
        roundScore=Number(data.score)||0;
@@ -305,7 +310,10 @@ function startDailySnapshotQueue(){
        const isCorrect=(data.matched_answers||[]).some(x=>normalizeGuess(x)===normalizeGuess(current.latest));
        if(isCorrect){
         const gained=Math.max(0,roundScore-previousScore);
-        setText("feedback",lang==="es"?"¡Correcto! +"+gained+" puntos":"Correct! +"+gained+" points");
+        const seconds=Number(data.time_bonus_seconds)||0;
+        const tiers=(data.new_rewards||[]).map(x=>x.tier).filter(Boolean).join(" + ");
+        const extra=seconds?" · +"+seconds+" s"+(tiers?" ("+tiers+")":""):"";
+        setText("feedback",lang==="es"?"¡Correcto! +"+gained+" puntos"+extra:"Correct! +"+gained+" points"+extra);
         $("feedback").classList.remove("bad");
        }else{
         setText("feedback",t("incorrectFeedback"));
@@ -391,7 +399,7 @@ function addGuess(raw){
    const previousScore=roundScore;roundScore=score;roundCorrectCount=found.size;applyGuessFeedback(matched,rejected);
    setText("foundCount",String(found.size));setText("score",String((practiceSession?.score||0)+roundScore).padStart(3,"0"));
    const isCorrect=matched.some(x=>normalizeGuess(x)===normalizeGuess(latest));
-   if(isCorrect){const gained=Math.max(0,roundScore-previousScore);const seconds=mode==="daily"?(Number(data.time_bonus_seconds)||0):0;const tier=(data.new_rewards||[]).map(x=>x.tier).filter(Boolean).join(" + ");const extra=seconds?(lang==="es"?" · +"+seconds+" s"+(tier?" ("+tier+")":""):" · +"+seconds+" s"+(tier?" ("+tier+")":"")):"";setText("feedback",lang==="es"?"¡Correcto! +"+gained+" puntos"+extra:"Correct! +"+gained+" points"+extra);$("feedback").classList.remove("bad") }
+   if(isCorrect){const gained=Math.max(0,roundScore-previousScore);setText("feedback",lang==="es"?"¡Correcto! +"+gained+" puntos":"Correct! +"+gained+" points");$("feedback").classList.remove("bad")}
    else{setText("feedback",t("incorrectFeedback"));$("feedback").classList.add("bad")}
   })().catch(error=>{if(sequence===validationSequence){setText("feedback",error.message||t("wrong"));$("feedback").classList.add("bad")}});
   localValidationQueue=localCheck;
@@ -495,6 +503,7 @@ async function startDaily(){
   startedAt=Date.now()-estimatedElapsed;
   dailyLocalStartedAt=startedAt;
   dailyServerAlignedStartAt=startedAt;
+  dailyDeadlineAt=startedAt+DAILY_BASE_MS;
   return data;
  }).catch(error=>{
   console.error("Daily session could not be created.",error);
