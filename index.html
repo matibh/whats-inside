@@ -737,4 +737,14 @@ body{
 /* Lift the full action/footer group slightly in Daily and Practice. */
 #game .actions{transform:translateY(-4px)!important}
 .shell:has(#game.active) .footer{transform:translateY(-4px)!important}
+
+
+/* Clearly dim locked Practice and Rankings tabs during an active Daily. */
+.mode-tabs.daily-locked #practiceTab:disabled,
+.mode-tabs.daily-locked #rankingTab:disabled{
+ opacity:.34!important;
+ filter:saturate(.35);
+ cursor:not-allowed;
+ box-shadow:none!important;
+}
 </style>
