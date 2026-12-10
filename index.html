@@ -747,4 +747,35 @@ body{
  cursor:not-allowed;
  box-shadow:none!important;
 }
+
+/* Add a little breathing room below FINISH EARLY without moving the button. */
+#game .actions{gap:9px!important}
+
+/* Restore the full Ingredora tab typography on narrow screens. */
+@media(max-width:600px){
+ .mode-tabs .mode-tab{
+  appearance:none;
+  -webkit-appearance:none;
+  font-family:'DM Sans',sans-serif!important;
+  font-size:10px!important;
+  font-weight:900!important;
+  line-height:1.15!important;
+  letter-spacing:.055em!important;
+  text-transform:uppercase!important;
+  white-space:nowrap;
+  color:#53665a;
+ }
+ .mode-tabs .mode-tab.active{
+  background:#fff;
+  color:#1c3524;
+ }
+ :root[data-theme="dark"] .mode-tabs .mode-tab{color:#b5c2b3}
+ :root[data-theme="dark"] .mode-tabs .mode-tab.active{
+  background:#d9fa68;
+  color:#17271c;
+ }
+}
+@media(max-width:380px){
+ .mode-tabs .mode-tab{font-size:9px!important;letter-spacing:.025em!important;padding-left:4px;padding-right:4px}
+}
 </style>
