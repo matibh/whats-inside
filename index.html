@@ -100,7 +100,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #91ad35;outline-offse
  .product-card{grid-template-columns:98px 1fr}
  .product-info h2{font-size:19px}
  .rules{gap:9px}
- .rules .rule:last-child{display:none}
+ 
  .actions .eyebrow{max-width:105px}
 }
 @media(min-width:900px){.shell{padding-top:28px}.intro{padding-top:58px}}
@@ -668,7 +668,7 @@ body{
  <div id="dailyProduct" class="product-card hidden"><div class="product-photo"><img id="dailyImage" alt="Mystery product" style="display:none"><span id="dailyPlaceholder" class="product-placeholder">MYSTERY PRODUCT</span></div><div class="product-info"><div class="eyebrow" id="dailyMarket">DAILY PRODUCT</div><h2 id="dailyName"></h2><p id="dailyDesc"></p></div></div>
 
  <button class="btn primary" id="dailyStart" disabled>LOADING…</button>
- <div class="rules"><span class="rule"><i class="dot"></i><span id="dailyRuleTime">15 SECONDS</span></span><span class="rule"><i class="dot"></i><span id="dailyRulePoints">100 POINTS / INGREDIENT</span></span><span class="rule"><i class="dot"></i><span id="dailyRuleTry">ONE OFFICIAL TRY</span></span></div>
+ <div class="rules"><span class="rule"><i class="dot"></i><span id="dailyRuleTime">15 SECONDS</span></span><span class="rule"><i class="dot"></i><span id="dailyRuleBonus">+3 TO +10 SEC / CORRECT GUESS</span></span><span class="rule"><i class="dot"></i><span id="dailyRulePoints">100 POINTS / INGREDIENT</span></span><span class="rule"><i class="dot"></i><span id="dailyRuleTry">ONE OFFICIAL TRY</span></span></div>
 </section>
 <section class="panel hidden" id="practicePanel">
 <h2 id="practiceTitle">10 products. One practice run.</h2><p id="practiceDescription">A random mix from the full catalog. 15 seconds per product. Skip any product or stop whenever you want.</p>
@@ -714,7 +714,7 @@ body{
   <div class="auth-switch"><button type="button" class="link-btn" id="authMode">Create account</button><button type="button" class="link-btn" id="authClose">CANCEL</button></div>
  </form>
 </div>
-<script type="module" src="./app.js?v=practice-navigation-lock-20261210a"></script>
+<script type="module" src="./app.js?v=daily-time-rewards-20261212a"></script>
 </body>
 </html>
 <style>.chip.good{background:#e5f0d9;color:var(--green)}.chip.bad{background:#f5e4df;color:var(--red)}.chip-mark{display:inline-block;margin-left:5px;font-weight:900;line-height:1}
