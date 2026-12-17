@@ -1,11 +1,11 @@
 # Campaña de promoción de Ingredora — 2027
 
-> **Estado:** borrador operativo v1.0  
+> **Estado:** borrador operativo v1.1  
 > **Fecha de preparación:** 17 de diciembre de 2026  
 > **Mercado inicial:** Argentina  
 > **Idiomas:** español e inglés  
 > **Presupuesto inicial:** orgánico / USD 0  
-> **Fecha exacta de lanzamiento:** a definir
+> **Fecha objetivo de lanzamiento:** viernes 19 de marzo de 2027
 
 ## 1. Concepto de campaña
 
@@ -143,59 +143,177 @@ Mostrar ocasionalmente:
 
 Reutilizar las piezas verticales entre plataformas, adaptando descripción, título y llamada a la acción. No hace falta producir un video distinto para cada red.
 
-## 7. Etapas de la campaña
+## 7. Cronograma calendario hacia el lanzamiento
 
-Las etapas se organizan en relación con la fecha efectiva de lanzamiento; no se fijan días de calendario hasta decidir esa fecha.
+**Fecha objetivo:** viernes 19 de marzo de 2027.  
+**Zona horaria de planificación:** Argentina (UTC−3).  
+**Enfoque:** lanzamiento orgánico, sin publicidad paga inicial.
 
-### Etapa 1 — Preparación
+El cronograma se organiza hacia atrás desde el lanzamiento. Las fechas son hitos de trabajo; no significa que haya que producir contenido todos los días. Se reserva el periodo de fiestas para tareas livianas y se retoma el ritmo normal el lunes 4 de enero.
 
-Antes de anunciar públicamente el lanzamiento:
+### 17–23 de diciembre de 2026 — Cerrar el plan
 
-- Revisar la experiencia completa en celular y computadora.
-- Probar el juego con 20 a 30 personas que no hayan participado en el desarrollo.
-- Observar si entienden cómo jugar sin ayuda.
-- Corregir errores que impidan iniciar o terminar partidas.
-- Preparar perfiles sociales, enlaces y piezas gráficas.
-- Producir el video oficial de presentación.
-- Grabar un video breve de gameplay real.
-- Preparar contenido inicial y plantillas reutilizables.
-- Verificar que las visitas y partidas puedan medirse por fuente.
+- [ ] Tomar el 19 de marzo como fecha objetivo de lanzamiento.
+- [ ] Acordar el mensaje principal y la llamada a la acción.
+- [ ] Confirmar las redes que se van a activar.
+- [ ] Definir qué debe estar listo para considerar que el lanzamiento es viable.
+- [ ] Mantener esta campaña como documento maestro en GitHub.
 
-### Etapa 2 — Expectativa
+**Resultado esperado:** fecha objetivo, mensaje, canales y criterios de salida definidos.
 
-Aproximadamente dos semanas antes:
+### 24 de diciembre de 2026 – 3 de enero de 2027 — Pausa y tareas livianas
 
-- Presentar la idea de Ingredora.
-- Publicar desafíos cortos sin explicar todo de una vez.
-- Mostrar fragmentos de gameplay.
-- Compartir avances de *Entre Partidas*.
-- Abrir encuestas sobre productos.
-- Contactar creadores de contenido seleccionados.
-- Dirigir a la audiencia a seguir las cuentas y conocer el sitio.
+No programar entregas críticas durante las fiestas. Se puede anotar ideas, ordenar archivos y revisar referencias, sin depender de este periodo para llegar a marzo.
 
-No anunciar una fecha hasta que el juego y los materiales estén listos.
+### 4–10 de enero de 2027 — Auditoría del juego y recorrido inicial
 
-### Etapa 3 — Lanzamiento público
+- [ ] Revisar la página de inicio y que la propuesta se entienda rápidamente.
+- [ ] Probar el recorrido desde celular y computadora: entrar, empezar, jugar y terminar.
+- [ ] Revisar enlaces, idioma español/inglés y presentación de Practice y Daily.
+- [ ] Identificar errores bloqueantes y mejoras importantes.
+- [ ] Preparar una breve guía para las personas que van a probar el juego.
 
-En el día elegido:
+**Resultado esperado:** lista priorizada de problemas y recorrido de prueba listo.
 
-- Publicar el video oficial en las redes activas.
-- Fijar la presentación del juego en los perfiles.
-- Publicar una pieza que muestre cómo jugar.
-- Activar un desafío de lanzamiento con una invitación clara.
-- Compartir el enlace directo a ingredora.com.
-- Responder preguntas y comentarios.
-- Registrar visitas, partidas iniciadas y problemas reportados.
+### 11–17 de enero de 2027 — Prueba con jugadores externos
 
-### Etapa 4 — Primeros 30 días
+- [ ] Conseguir entre 20 y 30 personas que no hayan participado en el desarrollo.
+- [ ] Observar si entienden el juego sin explicaciones.
+- [ ] Registrar dónde dudan, abandonan o encuentran errores.
+- [ ] Preguntar qué parte les resultó más divertida y si volverían a jugar.
+- [ ] Separar problemas críticos de sugerencias de mejora.
 
-- Mantener una cadencia sostenible de publicaciones.
-- Alternar desafíos, gameplay, *Entre Partidas* y comunidad.
-- Repetir los formatos que generen partidas, no solo vistas.
-- Compartir resultados de jugadores con autorización.
-- Contactar nuevos creadores con una invitación simple.
-- Revisar comentarios y errores semanalmente.
-- Preparar una mejora o novedad comunicable cuando exista.
+**Resultado esperado:** comentarios reales y lista de correcciones priorizadas.
+
+### 18–24 de enero de 2027 — Correcciones y medición
+
+- [ ] Resolver errores que impidan jugar o terminar una partida.
+- [ ] Verificar el flujo Daily y la validación protegida del servidor.
+- [ ] Comprobar que las respuestas Daily no estén expuestas en el frontend ni en piezas públicas.
+- [ ] Definir cómo medir visitas, partidas iniciadas y partidas terminadas.
+- [ ] Preparar enlaces UTM diferenciados para cada red.
+
+**Resultado esperado:** experiencia estable para una primera audiencia y medición comprobable.
+
+### 25–31 de enero de 2027 — Sistema visual y mensajes de campaña
+
+- [ ] Preparar foto de perfil, portadas y biografías consistentes.
+- [ ] Definir plantillas para desafíos, encuestas y puntuaciones.
+- [ ] Escribir el guion del video oficial de presentación.
+- [ ] Escribir el tutorial «Cómo se juega».
+- [ ] Definir el cierre común de los videos: logo + ingredora.com.
+
+**Resultado esperado:** kit visual y guiones aprobados.
+
+### 1–7 de febrero de 2027 — Producción principal
+
+- [ ] Grabar/renderizar el video oficial de 20–30 segundos.
+- [ ] Capturar gameplay real para el tutorial.
+- [ ] Preparar al menos 4 desafíos de ingredientes con productos autorizados para promoción.
+- [ ] Elegir momentos de *Entre Partidas* que puedan funcionar como clips independientes.
+- [ ] Preparar el texto de presentación de la marca.
+
+**Resultado esperado:** primeras piezas terminadas o en edición final.
+
+### 8–14 de febrero de 2027 — Edición y lote inicial de contenido
+
+- [ ] Terminar el video oficial y el tutorial.
+- [ ] Preparar 2–4 clips verticales de *Entre Partidas* ya aprobados.
+- [ ] Dejar listos 4–6 desafíos o piezas de gameplay.
+- [ ] Preparar 2–3 encuestas/publicaciones de comunidad.
+- [ ] Crear copys y portadas adaptables a TikTok, Instagram, YouTube y Facebook.
+
+**Resultado esperado:** un lote inicial de 10–15 piezas listas o casi listas, sin necesidad de producir todo durante la semana de lanzamiento.
+
+### 15–21 de febrero de 2027 — Creadores y ensayo de publicación
+
+- [ ] Armar una lista de 20–30 creadores afines.
+- [ ] Enviar una primera tanda de invitaciones personalizadas.
+- [ ] Preparar un desafío fácil de entender para que un creador lo juegue en video.
+- [ ] Probar el flujo de publicación y confirmar qué pasos siguen siendo manuales.
+- [ ] Publicar una o dos piezas de prueba en las cuentas de Ingredora, sin iniciar todavía la cuenta regresiva oficial.
+
+**Resultado esperado:** contactos iniciados, formato de colaboración listo y flujo de publicación ensayado.
+
+### 22–28 de febrero de 2027 — Cierre de materiales
+
+- [ ] Revisar y aprobar todas las piezas del lanzamiento.
+- [ ] Completar los copys, títulos, descripciones y enlaces.
+- [ ] Confirmar que los perfiles tengan logo, biografía y enlace a ingredora.com.
+- [ ] Preparar la lista de publicaciones con fecha y plataforma.
+- [ ] Hacer una segunda revisión funcional en celular y computadora.
+- [ ] Confirmar que los videos no muestren respuestas de futuros Daily.
+
+**Resultado esperado:** materiales de lanzamiento cerrados y calendario de publicaciones preparado.
+
+### 1–4 de marzo de 2027 — Control final: GO / NO-GO
+
+- [ ] Probar una vez más el recorrido completo de juego.
+- [ ] Verificar disponibilidad del dominio y enlaces.
+- [ ] Confirmar que Practice y Daily funcionen como corresponde.
+- [ ] Confirmar que analítica y enlaces UTM registren correctamente.
+- [ ] Revisar que el video oficial, el tutorial y las publicaciones estén listos.
+- [ ] Comprobar que no haya errores críticos ni exposición de respuestas protegidas.
+
+**Criterio para seguir:** el sitio se puede abrir, el jugador puede comenzar y terminar una partida, Daily valida correctamente y la campaña dirige al lugar correcto. Los detalles visuales menores no deberían bloquear el lanzamiento; un fallo crítico de acceso, juego o seguridad sí requiere resolverlo antes de anunciar.
+
+### 5–18 de marzo de 2027 — Campaña pública de expectativa
+
+| Fecha | Publicación / acción | Objetivo |
+|---|---|---|
+| **Vie 5/3** | Primer teaser: «Algo nuevo para poner a prueba cuánto sabés de lo que comés». | Despertar curiosidad. |
+| **Lun 8/3** | Primer desafío corto con un producto autorizado. | Conseguir comentarios y participación. |
+| **Mié 10/3** | Mostrar gameplay real y explicar la mecánica en pocos segundos. | Que se entienda el juego. |
+| **Vie 12/3** | Anuncio directo: «El 19 de marzo llega Ingredora». Acompañar con un clip de *Entre Partidas*. | Comunicar fecha y marca. |
+| **Lun 15/3** | Cuenta regresiva: «Faltan 4 días» + otro desafío. | Mantener expectativa. |
+| **Mié 17/3** | Tutorial breve: cómo jugar y dónde entrar. | Eliminar dudas antes del lanzamiento. |
+| **Jue 18/3** | Recordatorio «Mañana»; revisar enlaces, publicaciones, dominio y juego. | Última invitación y control operativo. |
+
+No publicar respuestas de Daily ni usar como acertijo promocional un producto reservado para un desafío competitivo futuro.
+
+### Viernes 19 de marzo de 2027 — LANZAMIENTO
+
+- [ ] Publicar el video oficial de presentación en las redes activas.
+- [ ] Fijar la presentación en los perfiles.
+- [ ] Publicar el tutorial o gameplay que explica cómo jugar.
+- [ ] Activar el desafío especial de lanzamiento con un producto permitido para promoción.
+- [ ] Compartir el enlace a https://ingredora.com.
+- [ ] Responder comentarios y dudas durante el día.
+- [ ] Comprobar que los enlaces, visitas y partidas se estén registrando.
+- [ ] Anotar errores o fricciones que reporten los primeros jugadores.
+
+**Resultado esperado:** que una persona nueva vea la propuesta, entre al sitio y pueda completar su primera partida.
+
+### 20 de marzo – 18 de abril de 2027 — Primeros 30 días
+
+Mantener una cadencia manejable y revisar los resultados una vez por semana.
+
+| Fecha | Acción sugerida |
+|---|---|
+| **Sáb 20/3** | Responder a los primeros comentarios; registrar problemas y preguntas frecuentes. |
+| **Lun 22/3** | Clip de *Entre Partidas* o presentación del universo de la marca. |
+| **Mié 24/3** | Desafío de ingredientes. |
+| **Vie 26/3** | Gameplay: puntuación, combo o resultado de una partida. |
+| **Dom 28/3** | Encuesta de productos para la comunidad. |
+| **Semana 29/3–4/4** | Repetir la secuencia: serie/clip, desafío, gameplay y encuesta. Revisar métricas el domingo 4/4. |
+| **Semana 5–11/4** | Repetir los formatos con mejor conversión a partidas; probar una colaboración si algún creador respondió. Revisar métricas el domingo 11/4. |
+| **Semana 12–18/4** | Publicar un resumen del primer mes, agradecer a los jugadores y decidir los siguientes ajustes. Revisión de 30 días el domingo 18/4. |
+
+## 8. Cadencia inicial sostenible y horario de referencia
+
+Propuesta para una sola persona:
+
+| Día | Contenido |
+|---|---|
+| Lunes | *Entre Partidas* o clip reutilizado. |
+| Miércoles | Desafío de ingredientes. |
+| Viernes | Gameplay o reto de puntuación. |
+| Domingo | Encuesta o publicación de comunidad, de baja producción. |
+
+Los capítulos completos de *Entre Partidas* se publican cuando estén terminados; no es necesario forzar un episodio nuevo cada semana. Cada capítulo puede aportar clips para otras fechas.
+
+**Horario inicial de prueba:** 19:00 de Argentina (UTC−3). Es una referencia operativa para ordenar la campaña, no una afirmación de que sea el mejor horario. Mantenerlo al principio y comparar resultados durante las primeras dos semanas; después ajustar según los datos de cada plataforma.
+
 
 ## 8. Cadencia inicial sostenible
 
@@ -305,7 +423,7 @@ Durante las primeras dos semanas, obtener una línea de base. Después establece
 
 ## 14. Primeras tareas para ejecutar
 
-- [ ] Confirmar la fecha tentativa del lanzamiento.
+- [ ] Mantener como fecha objetivo el viernes 19 de marzo de 2027 y confirmar el GO/NO-GO el 4 de marzo.
 - [ ] Revisar la web y el recorrido inicial en celular.
 - [ ] Reclutar y probar con 20–30 jugadores externos.
 - [ ] Preparar el video oficial.
