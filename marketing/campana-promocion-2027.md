@@ -1,6 +1,6 @@
 # Campaña de promoción de Ingredora — 2027
 
-> **Estado:** borrador operativo v1.1  
+> **Estado:** borrador operativo v1.2  
 > **Fecha de preparación:** 17 de diciembre de 2026  
 > **Mercado inicial:** Argentina  
 > **Idiomas:** español e inglés  
@@ -199,29 +199,35 @@ No programar entregas críticas durante las fiestas. Se puede anotar ideas, orde
 
 - [ ] Preparar foto de perfil, portadas y biografías consistentes.
 - [ ] Definir plantillas para desafíos, encuestas y puntuaciones.
-- [ ] Escribir el guion del video oficial de presentación.
-- [ ] Escribir el tutorial «Cómo se juega».
+- [ ] Escribir el brief, guion y storyboard del video principal de presentación.
+- [ ] Escribir el brief, guion y storyboard del tutorial «Cómo se juega».
+- [ ] Definir la plantilla audiovisual reutilizable para desafíos de ingredientes.
 - [ ] Definir el cierre común de los videos: logo + ingredora.com.
+
+**Producción:** preparar estos materiales como producciones versionadas para Ingredora Content Studio; no comenzar por animar antes de cerrar el mensaje y el storyboard.
 
 **Resultado esperado:** kit visual y guiones aprobados.
 
 ### 1–7 de febrero de 2027 — Producción principal
 
-- [ ] Grabar/renderizar el video oficial de 20–30 segundos.
-- [ ] Capturar gameplay real para el tutorial.
-- [ ] Preparar al menos 4 desafíos de ingredientes con productos autorizados para promoción.
+- [ ] Producir en Ingredora Content Studio el video principal de presentación (20–30 segundos).
+- [ ] Producir el tutorial «Cómo se juega» (20–35 segundos) con gameplay real.
+- [ ] Producir 2–3 videos cortos de desafío de ingredientes con productos autorizados para promoción.
 - [ ] Elegir momentos de *Entre Partidas* que puedan funcionar como clips independientes.
 - [ ] Preparar el texto de presentación de la marca.
+
+**Resultado esperado:** video principal y tutorial renderizados o en revisión, más los primeros desafíos en producción.
 
 **Resultado esperado:** primeras piezas terminadas o en edición final.
 
 ### 8–14 de febrero de 2027 — Edición y lote inicial de contenido
 
-- [ ] Terminar el video oficial y el tutorial.
-- [ ] Preparar 2–4 clips verticales de *Entre Partidas* ya aprobados.
-- [ ] Dejar listos 4–6 desafíos o piezas de gameplay.
-- [ ] Preparar 2–3 encuestas/publicaciones de comunidad.
-- [ ] Crear copys y portadas adaptables a TikTok, Instagram, YouTube y Facebook.
+- [ ] Terminar y revisar el video principal y el tutorial en Ingredora Content Studio.
+- [ ] Preparar 2–4 clips verticales de *Entre Partidas* ya aprobados, respetando su biblia de continuidad.
+- [ ] Dejar listos 4–6 videos verticales de desafíos y gameplay en total.
+- [ ] Preparar 2–3 encuestas/publicaciones de comunidad (pueden ser piezas gráficas, no necesitan ser videos).
+- [ ] Crear copys, títulos y TXT de metadatos para las publicaciones.
+- [ ] Exportar/revisar los MP4 finales y comprobar que cada uno tenga sus metadatos asociados.
 
 **Resultado esperado:** un lote inicial de 10–15 piezas listas o casi listas, sin necesidad de producir todo durante la semana de lanzamiento.
 
@@ -315,21 +321,6 @@ Los capítulos completos de *Entre Partidas* se publican cuando estén terminado
 **Horario inicial de prueba:** 19:00 de Argentina (UTC−3). Es una referencia operativa para ordenar la campaña, no una afirmación de que sea el mejor horario. Mantenerlo al principio y comparar resultados durante las primeras dos semanas; después ajustar según los datos de cada plataforma.
 
 
-## 8. Cadencia inicial sostenible
-
-Propuesta inicial para una persona que produce y administra la marca:
-
-| Día | Publicación sugerida |
-|---|---|
-| Lunes | *Entre Partidas* o clip del episodio |
-| Miércoles | Desafío de ingredientes |
-| Viernes | Gameplay o reto de puntuación |
-| Domingo | Encuesta, sugerencia de producto o comunidad |
-
-Además, utilizar historias cuando haya una encuesta, un resultado o una novedad real. Si una semana hay un episodio nuevo, reutilizar sus clips en lugar de exigir más producciones originales.
-
-La prioridad es sostener la frecuencia y aprender; no publicar por obligación.
-
 ## 9. Materiales que deben estar listos
 
 - Video oficial de presentación (20–30 segundos).
@@ -343,6 +334,63 @@ La prioridad es sostener la frecuencia y aprender; no publicar por obligación.
 - Texto corto de presentación para contactar creadores.
 - Kit de prensa básico con descripción, logo, capturas y enlaces.
 - Enlaces medibles para cada red social.
+
+### Producción audiovisual: Ingredora Content Studio
+
+**Sí: los videos de promoción se producirán con Ingredora Content Studio.** No se creará un flujo paralelo ni se mezclará la publicidad del juego con la continuidad narrativa de *Entre Partidas*.
+
+Repositorio del estudio: [matibh/ingredora-content-studio](https://github.com/matibh/ingredora-content-studio)  
+Aplicación: [Ingredora Content Studio](https://matibh.github.io/ingredora-content-studio/)
+
+La guía maestra del Studio es la referencia operativa. El flujo acordado es:
+
+1. Definir objetivo, audiencia, plataforma, duración, idioma, tono y llamada a la acción.
+2. Preparar brief, guion, locución, textos en pantalla y storyboard.
+3. Preparar un paquete versionado compatible con el esquema vigente del Studio.
+4. Validar y renderizar en el Studio.
+5. Revisar el video completo: imagen, audio, textos, subtítulos y CTA.
+6. Aprobar manualmente la versión final.
+7. Preparar el MP4 y su TXT de metadatos en `Contenido a subir`.
+8. Publicar manualmente en cada plataforma y comprobar que la publicación quedó visible.
+
+**Renderizar o aprobar no significa publicar.** El Studio no debe considerarse un sistema de publicación automática.
+
+#### Videos mínimos para el lanzamiento
+
+| Pieza | Duración objetivo | Función | Fecha objetivo |
+|---|---:|---|---|
+| Teaser de expectativa | 10–15 s | Despertar curiosidad, sin explicar todo | 5/3 |
+| Desafío 1 | 12–20 s | Hacer participar con un producto autorizado | 8/3 |
+| Video principal de presentación | 20–30 s | Explicar qué es Ingredora y llevar al sitio | 12/3 y fijado en perfiles |
+| Desafío 2 / cuenta regresiva | 12–20 s | Mantener la expectativa | 15/3 |
+| Tutorial «Cómo se juega» | 20–35 s | Mostrar cómo empezar y terminar una partida | 17/3 |
+| Recordatorio «Mañana» | 8–12 s | Última invitación | 18/3 |
+| Video de lanzamiento | 15–25 s | Invitar a jugar el día del lanzamiento; puede ser un recorte/versión del video principal con CTA de hoy | 19/3 |
+
+Además, el banco inicial debe incluir:
+- 4–6 videos verticales de desafíos y gameplay en total, para rotar antes y después del lanzamiento.
+- 2–4 clips de *Entre Partidas* extraídos de episodios aprobados.
+- 1 o 2 clips de resultados o puntuaciones, cuando haya partidas reales que se puedan mostrar.
+
+No es necesario producir un video completamente distinto para cada red: priorizar vertical 9:16 y adaptar título, descripción, copy y hashtags para cada plataforma. Mantener textos grandes, una idea por pantalla, subtítulos legibles y un CTA visible al final.
+
+#### Qué tipo de producción usar
+
+- **Publicidad y desafíos de Ingredora:** ruta de publicidad 3D existente de Three.js en Content Studio cuando el concepto necesite escenas 3D; para demostrar la mecánica, usar captura real del juego y edición audiovisual. No convertir el gameplay real en una animación que no represente la interfaz vigente.
+- **Entre Partidas:** usar el flujo específico de la serie y consultar su biblia actual antes de producir o recortar capítulos. Mantener su continuidad visual, personajes, voces y sets. No cambiar de motor o estética para estos clips.
+- **Piezas gráficas y encuestas:** pueden prepararse como imágenes o publicaciones estáticas; no todo tiene que ser un video.
+
+#### Control de calidad y publicación
+
+Cada video debe quedar:
+- En 9:16 salvo que una plataforma o pieza requiera otro formato.
+- Con texto y subtítulos legibles en pantalla de celular.
+- Con el logo y la URL `ingredora.com` en el cierre.
+- Sin afirmaciones nutricionales o de salud no verificadas.
+- Sin exponer respuestas ni productos reservados para futuros Daily.
+- Con el MP4 revisado completo y su TXT de metadatos preparado.
+
+La persona responsable debe revisar y aprobar cada render. Después se sube a `Contenido a subir` según el flujo vigente y se publica manualmente. No almacenar contraseñas ni tokens sociales en los paquetes o documentos.
 
 ## 10. Copys iniciales
 
@@ -426,8 +474,9 @@ Durante las primeras dos semanas, obtener una línea de base. Después establece
 - [ ] Mantener como fecha objetivo el viernes 19 de marzo de 2027 y confirmar el GO/NO-GO el 4 de marzo.
 - [ ] Revisar la web y el recorrido inicial en celular.
 - [ ] Reclutar y probar con 20–30 jugadores externos.
-- [ ] Preparar el video oficial.
-- [ ] Preparar el tutorial de gameplay.
+- [ ] Producir y aprobar el video principal en Ingredora Content Studio.
+- [ ] Producir y aprobar el tutorial de gameplay en Ingredora Content Studio.
+- [ ] Producir el lote de videos cortos de desafíos y gameplay en Ingredora Content Studio.
 - [ ] Seleccionar los primeros clips de *Entre Partidas*.
 - [ ] Crear las plantillas gráficas de desafíos.
 - [ ] Preparar 12–15 publicaciones iniciales.
