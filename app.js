@@ -430,6 +430,10 @@ function commitIngredientInput(input){
  input.value="";
 }
 $("ingredientInput").addEventListener("input",e=>{
+ if(mode==="practice"&&gameActive&&e.target.value.trim()&&!practiceHintDismissed){
+  practiceHintDismissed=true;
+  e.target.placeholder="";
+ }
  const parts=e.target.value.split(",");
  if(parts.length>1){parts.slice(0,-1).forEach(part=>addGuess(part));e.target.value=parts.at(-1)}
 });
